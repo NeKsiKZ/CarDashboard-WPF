@@ -5,23 +5,152 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:CarDashboardGUI.ViewModels"
         mc:Ignorable="d"
-        Title="Car Dashboard v4.0 - Filter Edition" Height="800" Width="1200"
-        Background="#1E1E1E" WindowStartupLocation="CenterScreen">
+        Title="Car Dashboard Pro - Final Version" Height="900" Width="1300"
+        Background="#121212" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI">
 
     <Window.DataContext>
         <vm:MainViewModel/>
     </Window.DataContext>
 
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="Window.Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.5"/>
+                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="20" To="0" Duration="0:0:0.5">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Window.Triggers>
+
+    <Window.RenderTransform>
+        <TranslateTransform/>
+    </Window.RenderTransform>
+
     <Window.Resources>
+        <SolidColorBrush x:Key="AccentColor" Color="#00BFFF"/>
+        <SolidColorBrush x:Key="AccentDark" Color="#0080FF"/>
+        <SolidColorBrush x:Key="BgDark" Color="#121212"/>
+        <SolidColorBrush x:Key="BgCard" Color="#1E1E1E"/>
+        <SolidColorBrush x:Key="InputBg" Color="#2D2D2D"/>
+        <SolidColorBrush x:Key="TextLabel" Color="#AAAAAA"/>
+        <SolidColorBrush x:Key="DangerColor" Color="#FF4444"/>
+
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
 
-        <Style TargetType="Button">
-            <Setter Property="Background" Value="#3A3A3A"/>
+        <Style TargetType="ScrollBar">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="10"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid>
+                            <Track x:Name="PART_Track" IsDirectionReversed="true">
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border Background="#444" CornerRadius="5" Margin="2"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ScrollViewer">
+            <Setter Property="PanningMode" Value="Both"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollViewer">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <ScrollContentPresenter Grid.Column="0"/>
+                            <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Column="1" Value="{TemplateBinding VerticalOffset}" Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DatePicker">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Padding" Value="10,5"/>
-            <Setter Property="Margin" Value="0,5"/>
+            <Setter Property="Background" Value="{StaticResource InputBg}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Style.Resources>
+                <Style TargetType="DatePickerTextBox">
+                    <Setter Property="Background" Value="{StaticResource InputBg}"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="SelectionBrush" Value="{StaticResource AccentColor}"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type DatePickerTextBox}">
+                                <Border Background="{TemplateBinding Background}" BorderBrush="#444" BorderThickness="1" CornerRadius="4" Padding="5">
+                                    <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Style.Resources>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="{StaticResource InputBg}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#444"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="CaretBrush" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="{StaticResource AccentColor}"/>
+                                <Setter Property="Background" Value="#353535"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Background" Value="{StaticResource InputBg}"/>
+            <Setter Property="Foreground" Value="White"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5, 0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform/>
+                </Setter.Value>
+            </Setter>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -30,7 +159,23 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#505050"/>
+                                <Setter TargetName="border" Property="Background" Value="#444"/>
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.05" Duration="0:0:0.2"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.05" Duration="0:0:0.2"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.0" Duration="0:0:0.2"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.0" Duration="0:0:0.2"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -38,116 +183,133 @@
             </Setter>
         </Style>
 
-        <Style TargetType="DatePicker">
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Background" Value="#333"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="2"/>
-            <Setter Property="Margin" Value="0,0,5,0"/>
+        <Style x:Key="DeleteButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource DangerColor}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource DangerColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#330000"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-            <Style.Resources>
-                <Style TargetType="DatePickerTextBox">
-                    <Setter Property="Foreground" Value="White"/>
-                    <Setter Property="Background" Value="#333"/>
-                    <Setter Property="BorderThickness" Value="0"/>
-                    <Setter Property="Padding" Value="2"/>
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="{x:Type DatePickerTextBox}">
-                                <Grid>
-                                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-                                        <ScrollViewer x:Name="PART_ContentHost" Margin="0" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                                    </Border>
-                                    <TextBlock x:Name="Message" Text="Wybierz datę" Foreground="#AAA" IsHitTestVisible="False" Margin="4,2,0,0" Visibility="Collapsed"/>
-                                </Grid>
-                                <ControlTemplate.Triggers>
-                                    <Trigger Property="Text" Value="">
-                                        <Setter TargetName="Message" Property="Visibility" Value="Visible"/>
-                                    </Trigger>
-                                </ControlTemplate.Triggers>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </Style.Resources>
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{StaticResource AccentColor}"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource AccentDark}"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LabelText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextLabel}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
         </Style>
 
         <Style TargetType="DataGridColumnHeader">
             <Setter Property="Background" Value="#252525"/>
-            <Setter Property="Foreground" Value="#DDD"/>
-            <Setter Property="Padding" Value="10,12"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="BorderThickness" Value="0,0,1,1"/>
-            <Setter Property="BorderBrush" Value="#444"/>
-            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Foreground" Value="{StaticResource AccentColor}"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0,0,0,2"/>
+            <Setter Property="BorderBrush" Value="#333"/>
         </Style>
 
-        <Style x:Key="FilterBox" TargetType="TextBox">
-            <Setter Property="Background" Value="#333"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="4"/>
-            <Setter Property="Margin" Value="0,0,5,0"/>
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Padding="{TemplateBinding Padding}" Background="Transparent">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Foreground" Value="{StaticResource AccentColor}"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
-        <Style x:Key="FilterLabel" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#AAA"/>
-            <Setter Property="FontSize" Value="10"/>
-            <Setter Property="Margin" Value="0,0,5,2"/>
-        </Style>
+
     </Window.Resources>
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="280"/>
+            <ColumnDefinition Width="300"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <Border Grid.Column="0" Background="#252525" BorderBrush="#333" BorderThickness="0,0,1,0">
-            <DockPanel LastChildFill="True" Margin="10">
-                <TextBlock DockPanel.Dock="Top" Text="GARAŻ" Foreground="#DDD" FontSize="18" FontWeight="Bold" Margin="10,10,0,20"/>
+        <Border Grid.Column="0" Background="#181818" BorderBrush="#333" BorderThickness="0,0,1,0">
+            <DockPanel Margin="20">
+                <StackPanel DockPanel.Dock="Top" Margin="0,0,0,30">
+                    <TextBlock Text="CAR DASHBOARD" Foreground="{StaticResource AccentColor}" FontWeight="Bold" FontSize="12"/>
+                    <TextBlock Text="MANAGER" Foreground="White" FontWeight="Black" FontSize="32"/>
+                </StackPanel>
 
-                <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
-                    <TextBlock Text="Dodaj nowe auto:" Foreground="White" FontWeight="Bold" FontSize="14" Margin="0,0,0,10"/>
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Border Background="#222" CornerRadius="8" Padding="15" Margin="0,10,0,0" BorderBrush="#333" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="DODAJ NOWE AUTO" Foreground="White" FontWeight="Bold" Margin="0,0,0,10"/>
 
-                    <TextBlock Text="Marka pojazdu:" Foreground="#888" FontSize="11"/>
-                    <TextBox Text="{Binding NewCarMake, UpdateSourceTrigger=PropertyChanged}" Background="#333" Foreground="White" BorderThickness="0" Padding="5" Margin="0,2,0,5"/>
+                            <TextBlock Text="Marka:" Style="{StaticResource LabelText}"/>
+                            <TextBox Text="{Binding NewCarMake, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
 
-                    <TextBlock Text="Model pojazdu:" Foreground="#888" FontSize="11"/>
-                    <TextBox Text="{Binding NewCarModel, UpdateSourceTrigger=PropertyChanged}" Background="#333" Foreground="White" BorderThickness="0" Padding="5" Margin="0,2,0,10"/>
+                            <TextBlock Text="Model:" Style="{StaticResource LabelText}"/>
+                            <TextBox Text="{Binding NewCarModel, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,15"/>
 
-                    <Button Content="+ Dodaj Auto" Command="{Binding AddVehicleCommand}" Background="#2E8B57"/>
-                    <Separator Background="#444" Margin="0,10"/>
-                    <Button Content="Zapisz Wszystko" Command="{Binding SaveCommand}" Background="#444"/>
+                            <Button Command="{Binding AddVehicleCommand}" Style="{StaticResource PrimaryButton}" Content="+ DODAJ POJAZD"/>
+                        </StackPanel>
+                    </Border>
+                    <Button Command="{Binding SaveCommand}" Content="ZAPISZ WSZYSTKO" Margin="0,15,0,0" Background="#333"/>
                 </StackPanel>
 
                 <ListBox ItemsSource="{Binding Vehicles}" SelectedItem="{Binding SelectedVehicle}"
-                         Background="Transparent" BorderThickness="0" Foreground="White" FontSize="16">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <Border Padding="8" Margin="0,2" CornerRadius="4">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="🚗 "/>
-                                    <TextBlock Text="{Binding Make}" FontWeight="Bold"/>
-                                    <TextBlock Text=" "/>
-                                    <TextBlock Text="{Binding Model}"/>
-                                </StackPanel>
-                            </Border>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
+                         Background="Transparent" BorderThickness="0" Foreground="White">
                     <ListBox.ItemContainerStyle>
                         <Style TargetType="ListBoxItem">
+                            <Setter Property="Margin" Value="0,2"/>
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="ListBoxItem">
-                                        <Border x:Name="Bd" Background="Transparent" CornerRadius="4" Padding="2">
+                                        <Border x:Name="Bd" Background="Transparent" CornerRadius="4" Padding="10">
                                             <ContentPresenter/>
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsSelected" Value="True">
-                                                <Setter TargetName="Bd" Property="Background" Value="#444"/>
+                                                <Setter TargetName="Bd" Property="Background" Value="#333"/>
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentColor}"/>
+                                                <Setter TargetName="Bd" Property="BorderThickness" Value="2,0,0,0"/>
                                             </Trigger>
                                             <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Bd" Property="Background" Value="#333"/>
+                                                <Setter TargetName="Bd" Property="Background" Value="#222"/>
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
@@ -155,16 +317,41 @@
                             </Setter>
                         </Style>
                     </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Make}" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Text="{Binding Model}" Foreground="#AAA" FontSize="12"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
                 </ListBox>
             </DockPanel>
         </Border>
 
-        <Grid Grid.Column="1" Margin="20">
-            <TextBlock Text="⬅ Wybierz auto lub dodaj nowe." Foreground="#555" FontSize="20" 
-                       HorizontalAlignment="Center" VerticalAlignment="Center" 
-                       Visibility="{Binding SelectedVehicle, Converter={StaticResource BoolToVis}, ConverterParameter=Inverse}"/>
+        <Grid Grid.Column="1">
+            <Grid.Background>
+                <RadialGradientBrush GradientOrigin="0.5,0" Center="0.5,0" RadiusX="1" RadiusY="1">
+                    <GradientStop Color="#1E1E1E" Offset="0"/>
+                    <GradientStop Color="#121212" Offset="1"/>
+                </RadialGradientBrush>
+            </Grid.Background>
 
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <TextBlock Text="⬅ Wybierz auto z listy" Foreground="#444" FontSize="24" FontWeight="Bold"
+                       HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedVehicle}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="30">
                 <ScrollViewer.Style>
                     <Style TargetType="ScrollViewer">
                         <Setter Property="Visibility" Value="Visible"/>
@@ -178,211 +365,238 @@
 
                 <StackPanel DataContext="{Binding SelectedVehicle}">
 
-                    <DockPanel LastChildFill="False" Margin="0,0,0,20">
+                    <DockPanel LastChildFill="False" Margin="0,0,0,30">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBox Text="{Binding DataContext.EditMake, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" 
-                                     FontSize="32" Foreground="Cyan" FontWeight="Bold" Background="Transparent" BorderThickness="0"/>
-                            <TextBlock Text=" " FontSize="32"/>
+                                     FontSize="36" FontWeight="Black" Background="Transparent" BorderThickness="0" Foreground="White" Height="Auto"/>
                             <TextBox Text="{Binding DataContext.EditModel, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" 
-                                     FontSize="32" Foreground="#DDD" FontWeight="Light" Background="Transparent" BorderThickness="0"/>
-                            <TextBlock Text="✎" Foreground="#555" FontSize="14" VerticalAlignment="Top" Margin="5,0,0,0"/>
+                                     FontSize="36" FontWeight="Light" Background="Transparent" BorderThickness="0" Foreground="#AAA" Margin="10,0,0,0" Height="Auto"/>
+                            <TextBlock Text="✎" Foreground="#444" VerticalAlignment="Top" Margin="5,5,0,0"/>
                         </StackPanel>
-                        <Button DockPanel.Dock="Right" Content="Usuń Auto" Command="{Binding DataContext.DeleteVehicleCommand, RelativeSource={RelativeSource AncestorType=Window}}" Background="#8B0000" FontSize="12"/>
+
+                        <Button DockPanel.Dock="Right" Command="{Binding DataContext.DeleteVehicleCommand, RelativeSource={RelativeSource AncestorType=Window}}" 
+                                Style="{StaticResource DeleteButton}" Content="🗑 USUŃ POJAZD"/>
                     </DockPanel>
 
-                    <Grid Margin="0,0,0,20">
+                    <Grid Margin="0,0,0,30">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="1.5*"/>
                         </Grid.ColumnDefinitions>
-                        <Border Grid.Column="0" Background="#333" CornerRadius="8" Padding="15" Margin="0,0,10,0">
+
+                        <Border Grid.Column="0" Background="#1E1E1E" CornerRadius="8" Padding="20">
                             <StackPanel>
-                                <TextBlock Text="PRZEBIEG" Foreground="#888" FontSize="11" FontWeight="Bold"/>
-                                <StackPanel Orientation="Horizontal" Margin="0,10">
+                                <TextBlock Text="AKTUALNY PRZEBIEG" Foreground="{StaticResource AccentColor}" FontWeight="Bold" FontSize="12" Margin="0,0,0,10"/>
+                                <StackPanel Orientation="Horizontal">
                                     <TextBox Text="{Binding DataContext.EditableMileage, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" 
-                                             KeyDown="TextBox_KeyDown" Background="Transparent" BorderThickness="0,0,0,1" BorderBrush="#666" Foreground="White" FontSize="26" FontWeight="Bold" Width="100"/>
-                                    <TextBlock Text="km" Foreground="#AAA" FontSize="16" VerticalAlignment="Bottom" Margin="5,0,0,4"/>
+                                             KeyDown="TextBox_KeyDown" Background="Transparent" BorderThickness="0" 
+                                             FontSize="42" FontWeight="Bold" Foreground="White" Padding="0" Height="Auto"/>
+                                    <TextBlock Text="km" Foreground="#666" FontSize="20" VerticalAlignment="Bottom" Margin="5,0,0,10"/>
                                 </StackPanel>
+                                <TextBlock Text="Kliknij, aby edytować" Foreground="#444" FontSize="11"/>
                             </StackPanel>
                         </Border>
-                        <Border Grid.Column="1" Background="#333" CornerRadius="8" Padding="15">
+
+                        <Border Grid.Column="2" Background="#1E1E1E" CornerRadius="8" Padding="20">
                             <StackPanel>
-                                <TextBlock Text="RAPORT SERWISOWY" Foreground="#888" FontSize="11" FontWeight="Bold" Margin="0,0,0,5"/>
-                                <TextBlock Text="{Binding DataContext.DashboardStatus, RelativeSource={RelativeSource AncestorType=Window}}" Foreground="#FFF" FontSize="13" TextWrapping="Wrap" LineHeight="18"/>
+                                <TextBlock Text="RAPORT SERWISOWY (Maintenance Advisor)" Foreground="{StaticResource AccentColor}" FontWeight="Bold" FontSize="12" Margin="0,0,0,10"/>
+                                <TextBlock Text="{Binding DataContext.DashboardStatus, RelativeSource={RelativeSource AncestorType=Window}}" 
+                                           Foreground="#EEE" FontSize="14" LineHeight="24" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Border>
                     </Grid>
 
-                    <Expander Header="⚙ Ustawienia Interwałów (Edytuj)" Foreground="White" Margin="0,0,0,20">
-                        <Border Background="#2A2A2A" Padding="15" CornerRadius="4">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-
-                                <StackPanel Margin="5">
-                                    <TextBlock Text="Olej (km):" Foreground="#AAA"/>
-                                    <TextBox Text="{Binding DataContext.EditOilKm, RelativeSource={RelativeSource AncestorType=Window}}" Background="#444" Foreground="White" Padding="3"/>
-                                    <TextBlock Text="Miesiące:" Foreground="#AAA" Margin="0,5,0,0"/>
-                                    <TextBox Text="{Binding DataContext.EditOilMonths, RelativeSource={RelativeSource AncestorType=Window}}" Background="#444" Foreground="White" Padding="3"/>
-                                </StackPanel>
-                                <StackPanel Grid.Column="1" Margin="5">
-                                    <TextBlock Text="Rozrząd (km):" Foreground="#AAA"/>
-                                    <TextBox Text="{Binding DataContext.EditTimingKm, RelativeSource={RelativeSource AncestorType=Window}}" Background="#444" Foreground="White" Padding="3"/>
-                                    <TextBlock Text="Miesiące:" Foreground="#AAA" Margin="0,5,0,0"/>
-                                    <TextBox Text="{Binding DataContext.EditTimingMonths, RelativeSource={RelativeSource AncestorType=Window}}" Background="#444" Foreground="White" Padding="3"/>
-                                </StackPanel>
-                                <StackPanel Grid.Column="2" Margin="5">
-                                    <TextBlock Text="Klocki (km):" Foreground="#AAA"/>
-                                    <TextBox Text="{Binding DataContext.EditPadsKm, RelativeSource={RelativeSource AncestorType=Window}}" Background="#444" Foreground="White" Padding="3"/>
-                                    <TextBlock Text="Miesiące:" Foreground="#AAA" Margin="0,5,0,0"/>
-                                    <TextBox Text="{Binding DataContext.EditPadsMonths, RelativeSource={RelativeSource AncestorType=Window}}" Background="#444" Foreground="White" Padding="3"/>
-                                </StackPanel>
-                                <StackPanel Grid.Column="3" Margin="5">
-                                    <TextBlock Text="Tarcze (km):" Foreground="#AAA"/>
-                                    <TextBox Text="{Binding DataContext.EditDiscsKm, RelativeSource={RelativeSource AncestorType=Window}}" Background="#444" Foreground="White" Padding="3"/>
-                                    <TextBlock Text="Miesiące:" Foreground="#AAA" Margin="0,5,0,0"/>
-                                    <TextBox Text="{Binding DataContext.EditDiscsMonths, RelativeSource={RelativeSource AncestorType=Window}}" Background="#444" Foreground="White" Padding="3"/>
-                                </StackPanel>
-                            </Grid>
-                        </Border>
-                    </Expander>
-
-                    <Grid Margin="0,0,0,20">
+                    <Grid Margin="0,0,0,30">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="1.4*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <Border Grid.Column="0" Background="#2A2A2A" CornerRadius="8" Padding="15" Margin="0,0,10,0">
+
+                        <Border Grid.Column="0" Background="#252525" CornerRadius="8" Padding="20" BorderBrush="#333" BorderThickness="1">
                             <StackPanel>
-                                <TextBlock Text="DODAJ SERWIS" Foreground="#AAA" FontSize="12" FontWeight="Bold" Margin="0,0,0,10"/>
+                                <TextBlock Text="NOWY SERWIS / NAPRAWA" Foreground="White" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                                <TextBlock Text="Opis czynności:" Style="{StaticResource LabelText}"/>
+                                <TextBox Text="{Binding DataContext.NewServiceDescription, RelativeSource={RelativeSource AncestorType=Window}}" Margin="0,0,0,10"/>
+
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <StackPanel Margin="0,0,5,0">
-                                        <TextBlock Text="Opis:" Foreground="#666" FontSize="10"/>
-                                        <TextBox Text="{Binding DataContext.NewServiceDescription, RelativeSource={RelativeSource AncestorType=Window}}" Background="#444" Foreground="White" BorderThickness="0" Padding="5"/>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Koszt (PLN):" Style="{StaticResource LabelText}"/>
+                                        <TextBox Text="{Binding DataContext.NewServiceCost, RelativeSource={RelativeSource AncestorType=Window}}"/>
                                     </StackPanel>
-                                    <StackPanel Grid.Column="1">
-                                        <TextBlock Text="Koszt:" Foreground="#666" FontSize="10"/>
-                                        <TextBox Text="{Binding DataContext.NewServiceCost, RelativeSource={RelativeSource AncestorType=Window}}" Background="#444" Foreground="White" BorderThickness="0" Padding="5"/>
-                                    </StackPanel>
+                                    <Button Grid.Column="2" Content="ZAPISZ" Command="{Binding DataContext.AddServiceCommand, RelativeSource={RelativeSource AncestorType=Window}}" 
+                                            Style="{StaticResource PrimaryButton}" VerticalAlignment="Bottom" Width="80"/>
                                 </Grid>
-                                <Button Content="Zapisz" Command="{Binding DataContext.AddServiceCommand, RelativeSource={RelativeSource AncestorType=Window}}" Background="#2E8B57" Margin="0,10,0,0"/>
                             </StackPanel>
                         </Border>
-                        <Border Grid.Column="1" Background="#2A2A2A" CornerRadius="8" Padding="15">
-                            <StackPanel>
-                                <TextBlock Text="KALKULATOR SPALANIA" Foreground="#AAA" FontSize="12" FontWeight="Bold" Margin="0,0,0,10"/>
-                                <Grid>
+
+                        <Border Grid.Column="2" Background="#252525" CornerRadius="8" Padding="20" BorderBrush="#333" BorderThickness="1">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="TANKOWANIE &amp; SPALANIE" Foreground="White" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                                <Border DockPanel.Dock="Bottom" Background="#333" CornerRadius="4" Padding="10" Margin="0,15,0,0">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <TextBlock Text="Wynik: " Foreground="#AAA"/>
+                                        <TextBlock Text="{Binding DataContext.FuelStatsText, RelativeSource={RelativeSource AncestorType=Window}}" 
+                                                   Foreground="{StaticResource AccentColor}" FontWeight="Bold"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Grid VerticalAlignment="Top">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition/>
-                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <StackPanel Margin="0,0,5,0">
-                                        <TextBlock Text="Litry:" Foreground="#666" FontSize="10"/>
-                                        <TextBox Text="{Binding DataContext.NewFuelLiters, RelativeSource={RelativeSource AncestorType=Window}}" Background="#444" Foreground="White" BorderThickness="0" Padding="5"/>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Litry:" Style="{StaticResource LabelText}"/>
+                                        <TextBox Text="{Binding DataContext.NewFuelLiters, RelativeSource={RelativeSource AncestorType=Window}}"/>
                                     </StackPanel>
-                                    <StackPanel Grid.Column="1" Margin="5,0,0,0">
-                                        <TextBlock Text="Cena/L:" Foreground="#666" FontSize="10"/>
-                                        <TextBox Text="{Binding DataContext.NewFuelPrice, RelativeSource={RelativeSource AncestorType=Window}}" Background="#444" Foreground="White" BorderThickness="0" Padding="5"/>
+
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Cena/L:" Style="{StaticResource LabelText}"/>
+                                        <TextBox Text="{Binding DataContext.NewFuelPrice, RelativeSource={RelativeSource AncestorType=Window}}"/>
                                     </StackPanel>
+
+                                    <Button Grid.Column="4" Content="DODAJ" Command="{Binding DataContext.AddFuelCommand, RelativeSource={RelativeSource AncestorType=Window}}" 
+                                            Style="{StaticResource PrimaryButton}" VerticalAlignment="Bottom" Width="80"/>
                                 </Grid>
-                                <Button Content="Dodaj Tankowanie" Command="{Binding DataContext.AddFuelCommand, RelativeSource={RelativeSource AncestorType=Window}}" Background="#4682B4" Margin="0,10"/>
-                                <TextBlock Text="{Binding DataContext.FuelStatsText, RelativeSource={RelativeSource AncestorType=Window}}" Foreground="#87CEEB" FontWeight="Bold" HorizontalAlignment="Center"/>
-                            </StackPanel>
+                            </DockPanel>
                         </Border>
                     </Grid>
 
-                    <Border Background="#252525" CornerRadius="8" Padding="10" Margin="0,0,0,20">
+                    <Border Background="#1E1E1E" CornerRadius="8" Padding="20">
                         <StackPanel>
-                            <TextBlock Text="HISTORIA I FILTROWANIE" Foreground="White" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <TextBlock Text="HISTORIA I FILTROWANIE" Foreground="White" FontWeight="Bold" Margin="0,0,0,15"/>
 
-                            <Grid Margin="0,0,0,10">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
+                            <Border Background="#252525" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="15"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="15"/>
+                                        <ColumnDefinition Width="1.5*"/>
+                                        <ColumnDefinition Width="15"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
 
-                                <StackPanel Grid.Column="0">
-                                    <TextBlock Text="Data Od:" Style="{StaticResource FilterLabel}"/>
-                                    <DatePicker SelectedDate="{Binding DataContext.FilterDateFrom, RelativeSource={RelativeSource AncestorType=Window}}"/>
-                                </StackPanel>
-                                <StackPanel Grid.Column="1" Margin="5,0,0,0">
-                                    <TextBlock Text="Data Do:" Style="{StaticResource FilterLabel}"/>
-                                    <DatePicker SelectedDate="{Binding DataContext.FilterDateTo, RelativeSource={RelativeSource AncestorType=Window}}"/>
-                                </StackPanel>
-                                <StackPanel Grid.Column="2" Margin="5,0,0,0">
-                                    <TextBlock Text="Opis (Szukaj):" Style="{StaticResource FilterLabel}"/>
-                                    <TextBox Text="{Binding DataContext.FilterDesc, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FilterBox}"/>
-                                </StackPanel>
-                                <Button Grid.Column="4" Content="Wyczyść" Command="{Binding DataContext.ClearFiltersCommand, RelativeSource={RelativeSource AncestorType=Window}}" Background="#555" FontSize="10" Height="25" VerticalAlignment="Bottom"/>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Zakres Dat (Od - Do):" Style="{StaticResource LabelText}"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition/>
+                                                <ColumnDefinition Width="10"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+                                            <DatePicker SelectedDate="{Binding DataContext.FilterDateFrom, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                            <DatePicker Grid.Column="2" SelectedDate="{Binding DataContext.FilterDateTo, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                        </Grid>
+                                    </StackPanel>
 
-                                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,5,0,0">
-                                    <TextBlock Text="Przebieg Od:" Style="{StaticResource FilterLabel}"/>
-                                    <TextBox Text="{Binding DataContext.FilterKmFrom, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FilterBox}"/>
-                                </StackPanel>
-                                <StackPanel Grid.Row="1" Grid.Column="1" Margin="5,5,0,0">
-                                    <TextBlock Text="Przebieg Do:" Style="{StaticResource FilterLabel}"/>
-                                    <TextBox Text="{Binding DataContext.FilterKmTo, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FilterBox}"/>
-                                </StackPanel>
-                                <StackPanel Grid.Row="1" Grid.Column="2" Margin="5,5,0,0">
-                                    <TextBlock Text="Koszt Min:" Style="{StaticResource FilterLabel}"/>
-                                    <TextBox Text="{Binding DataContext.FilterCostMin, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FilterBox}"/>
-                                </StackPanel>
-                                <StackPanel Grid.Row="1" Grid.Column="3" Margin="5,5,0,0">
-                                    <TextBlock Text="Koszt Max:" Style="{StaticResource FilterLabel}"/>
-                                    <TextBox Text="{Binding DataContext.FilterCostMax, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FilterBox}"/>
-                                </StackPanel>
-                            </Grid>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Przebieg (Od - Do):" Style="{StaticResource LabelText}"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition/>
+                                                <ColumnDefinition Width="10"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox Text="{Binding DataContext.FilterKmFrom, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}"/>
+                                            <TextBox Grid.Column="2" Text="{Binding DataContext.FilterKmTo, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </Grid>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="Szukaj w opisie / Koszt Min:" Style="{StaticResource LabelText}"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition/>
+                                                <ColumnDefinition Width="10"/>
+                                                <ColumnDefinition Width="80"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox Text="{Binding DataContext.FilterDesc, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}"/>
+                                            <TextBox Grid.Column="2" Text="{Binding DataContext.FilterCostMin, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </Grid>
+                                    </StackPanel>
+
+                                    <Button Grid.Column="6" Content="WYCZYŚĆ" Command="{Binding DataContext.ClearFiltersCommand, RelativeSource={RelativeSource AncestorType=Window}}" 
+                                            Background="#444" Height="35" VerticalAlignment="Bottom"/>
+                                </Grid>
+                            </Border>
 
                             <DataGrid ItemsSource="{Binding DataContext.CurrentVehicleHistory, RelativeSource={RelativeSource AncestorType=Window}}" 
                                       AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
-                                      Background="Transparent" RowBackground="#2D2D2D" AlternatingRowBackground="#353535"
-                                      Foreground="#E0E0E0" BorderThickness="0" MinHeight="200" HeadersVisibility="Column">
-
-                                <DataGrid.Resources>
-                                    <Style TargetType="DataGridCell">
-                                        <Setter Property="Padding" Value="10,5"/>
-                                        <Setter Property="Template">
-                                            <Setter.Value>
-                                                <ControlTemplate TargetType="DataGridCell">
-                                                    <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
-                                                        <ContentPresenter VerticalAlignment="Center" />
-                                                    </Border>
-                                                </ControlTemplate>
-                                            </Setter.Value>
-                                        </Setter>
-                                        <Style.Triggers>
-                                            <Trigger Property="IsSelected" Value="True">
-                                                <Setter Property="Background" Value="#2E8B57"/>
-                                                <Setter Property="Foreground" Value="White"/>
-                                            </Trigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </DataGrid.Resources>
-
+                                      Background="Transparent" RowBackground="Transparent" BorderThickness="0" 
+                                      HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#333"
+                                      MinHeight="250" VerticalScrollBarVisibility="Auto" Foreground="#DDD">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Data" Binding="{Binding Date, StringFormat=yyyy-MM-dd}" Width="100"/>
-                                    <DataGridTextColumn Header="Przebieg" Binding="{Binding Mileage}" Width="80"/>
-                                    <DataGridTextColumn Header="Opis" Binding="{Binding Description}" Width="*"/>
-                                    <DataGridTextColumn Header="Koszt" Binding="{Binding Cost, StringFormat={}{0:N2} zł}" Width="80"/>
+                                    <DataGridTextColumn Header="DATA" Binding="{Binding Date, StringFormat=yyyy-MM-dd}" Width="120"/>
+                                    <DataGridTextColumn Header="PRZEBIEG" Binding="{Binding Mileage, StringFormat={}{0} km}" Width="120"/>
+                                    <DataGridTextColumn Header="OPIS CZYNNOŚCI" Binding="{Binding Description}" Width="*"/>
+                                    <DataGridTextColumn Header="KOSZT" Binding="{Binding Cost, StringFormat={}{0:N2} zł}" Width="100" FontWeight="Bold"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                         </StackPanel>
                     </Border>
+
+                    <Expander Header="⚙ USTAWIENIA INTERWAŁÓW SERWISOWYCH" Foreground="#888" Margin="0,30,0,0">
+                        <Border Background="#252525" CornerRadius="8" Padding="15" Margin="0,10,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Olej silnikowy" Foreground="{StaticResource AccentColor}" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Co ile km:" Style="{StaticResource LabelText}"/>
+                                    <TextBox Text="{Binding DataContext.EditOilKm, RelativeSource={RelativeSource AncestorType=Window}}" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Co ile mies.:" Style="{StaticResource LabelText}"/>
+                                    <TextBox Text="{Binding DataContext.EditOilMonths, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Rozrząd" Foreground="{StaticResource AccentColor}" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Co ile km:" Style="{StaticResource LabelText}"/>
+                                    <TextBox Text="{Binding DataContext.EditTimingKm, RelativeSource={RelativeSource AncestorType=Window}}" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Co ile mies.:" Style="{StaticResource LabelText}"/>
+                                    <TextBox Text="{Binding DataContext.EditTimingMonths, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="4">
+                                    <TextBlock Text="Klocki hamulcowe" Foreground="{StaticResource AccentColor}" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Co ile km:" Style="{StaticResource LabelText}"/>
+                                    <TextBox Text="{Binding DataContext.EditPadsKm, RelativeSource={RelativeSource AncestorType=Window}}" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Co ile mies.:" Style="{StaticResource LabelText}"/>
+                                    <TextBox Text="{Binding DataContext.EditPadsMonths, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="6">
+                                    <TextBlock Text="Tarcze hamulcowe" Foreground="{StaticResource AccentColor}" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Co ile km:" Style="{StaticResource LabelText}"/>
+                                    <TextBox Text="{Binding DataContext.EditDiscsKm, RelativeSource={RelativeSource AncestorType=Window}}" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Co ile mies.:" Style="{StaticResource LabelText}"/>
+                                    <TextBox Text="{Binding DataContext.EditDiscsMonths, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Expander>
 
                 </StackPanel>
             </ScrollViewer>

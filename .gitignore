@@ -1,0 +1,27 @@
+## Ignorowane pliki systemowe i Visual Studio ##
+
+# Folder z wynikami kompilacji (to się tworzy samo)
+[Bb]in/
+[Oo]bj/
+
+# Pliki konfiguracyjne użytkownika (nie wysyłamy ich!)
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Folder tymczasowy Visual Studio (bardzo ważne, żeby to ignorować)
+.vs/
+
+# Pliki tymczasowe systemu
+*.swp
+*~
+Thumbs.db
+.DS_Store
+
+# Logi
+*.log
+
+# == DANE APLIKACJI ==
+# Ignorujemy plik bazy danych, żeby każdy miał swoje auta lokalnie
+car_data_gui.json

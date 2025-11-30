@@ -11,7 +11,6 @@ namespace CarDashboard.Services
         {
             StringBuilder report = new StringBuilder();
 
-            // 1. Olej
             CheckPart(data, report,
                 keywords: new[] { "olej", "oil" },
                 intervalKm: data.Settings.OilChangeIntervalKm,
@@ -20,7 +19,6 @@ namespace CarDashboard.Services
 
             report.AppendLine();
 
-            // 2. Rozrząd
             CheckPart(data, report,
                 keywords: new[] { "rozrząd", "rozrzad", "pasek", "łańcuch" },
                 intervalKm: data.Settings.TimingBeltIntervalKm,
@@ -29,7 +27,6 @@ namespace CarDashboard.Services
 
             report.AppendLine();
 
-            // 3. Klocki Hamulcowe
             CheckPart(data, report,
                 keywords: new[] { "klocki", "kloczek" },
                 intervalKm: data.Settings.BrakePadsIntervalKm,
@@ -38,7 +35,6 @@ namespace CarDashboard.Services
 
             report.AppendLine();
 
-            // 4. Tarcze Hamulcowe
             CheckPart(data, report,
                 keywords: new[] { "tarcze", "tarcza" },
                 intervalKm: data.Settings.BrakeDiscsIntervalKm,

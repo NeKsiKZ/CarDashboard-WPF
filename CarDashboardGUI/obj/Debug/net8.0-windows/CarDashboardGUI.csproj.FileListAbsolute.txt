@@ -19,3 +19,4 @@ C:\Users\bz123\OneDrive\Pulpit\CarDashboardGUI\CarDashboardGUI\obj\Debug\net8.0-
 C:\Users\bz123\OneDrive\Pulpit\CarDashboardGUI\CarDashboardGUI\obj\Debug\net8.0-windows\CarDashboardGUI.pdb
 C:\Users\bz123\OneDrive\Pulpit\CarDashboardGUI\CarDashboardGUI\obj\Debug\net8.0-windows\CarDashboardGUI.genruntimeconfig.cache
 C:\Users\bz123\OneDrive\Pulpit\CarDashboardGUI\CarDashboardGUI\obj\Debug\net8.0-windows\ref\CarDashboardGUI.dll
+C:\Users\bz123\OneDrive\Pulpit\CarDashboardGUI\CarDashboardGUI\obj\Debug\net8.0-windows\CarDashboardGUI.sourcelink.json

@@ -22,7 +22,7 @@ namespace CarDashboardGUI
         {
             if (e.Key == Key.Enter)
             {
-                Keyboard.ClearFocus(); // To sprawia wrażenie "zatwierdzenia"
+                Keyboard.ClearFocus();
             }
         }
     }

@@ -18,22 +18,18 @@ namespace CarDashboardGUI.ViewModels
         private VehicleData _selectedVehicle;
         private string _dashboardStatus;
 
-        // Kolekcje
-        private ObservableCollection<MaintenanceRecord> _currentVehicleHistory; // To jest lista FILTROWANA
+        private ObservableCollection<MaintenanceRecord> _currentVehicleHistory;
         private ObservableCollection<FuelRecord> _lastFuelRecords;
 
-        // Nowe auto
         private string _newCarMake = "";
         private string _newCarModel = "";
 
-        // Inputy
         private string _newServiceDesc = "Wymiana oleju";
         private double _newServiceCost = 0;
         private double _newFuelLiters = 0;
         private double _newFuelPrice = 0;
         private string _fuelStatsText = "Dodaj min. 2 tankowania";
 
-        // --- POLA FILTRÓW ---
         private DateTime? _filterDateFrom;
         private DateTime? _filterDateTo;
         private int? _filterKmFrom;
@@ -42,7 +38,6 @@ namespace CarDashboardGUI.ViewModels
         private double? _filterCostMax;
         private string _filterDesc = "";
 
-        // WŁAŚCIWOŚCI FILTRÓW (Każda zmiana odświeża listę)
         public DateTime? FilterDateFrom { get => _filterDateFrom; set { _filterDateFrom = value; OnPropertyChanged(); ApplyFilters(); } }
         public DateTime? FilterDateTo { get => _filterDateTo; set { _filterDateTo = value; OnPropertyChanged(); ApplyFilters(); } }
         public int? FilterKmFrom { get => _filterKmFrom; set { _filterKmFrom = value; OnPropertyChanged(); ApplyFilters(); } }
@@ -50,8 +45,6 @@ namespace CarDashboardGUI.ViewModels
         public double? FilterCostMin { get => _filterCostMin; set { _filterCostMin = value; OnPropertyChanged(); ApplyFilters(); } }
         public double? FilterCostMax { get => _filterCostMax; set { _filterCostMax = value; OnPropertyChanged(); ApplyFilters(); } }
         public string FilterDesc { get => _filterDesc; set { _filterDesc = value; OnPropertyChanged(); ApplyFilters(); } }
-
-        // --- EDYCJA USTAWIEŃ (Binding) ---
         public int EditOilKm
         {
             get => SelectedVehicle?.Settings.OilChangeIntervalKm ?? 0;
@@ -92,8 +85,6 @@ namespace CarDashboardGUI.ViewModels
             get => SelectedVehicle?.Settings.BrakeDiscsIntervalMonths ?? 0;
             set { if (SelectedVehicle != null) { SelectedVehicle.Settings.BrakeDiscsIntervalMonths = value; OnPropertyChanged(); UpdateDashboard(); } }
         }
-
-        // --- EDYCJA NAZWY AUTA ---
         public string EditMake
         {
             get => SelectedVehicle?.Make ?? "";
@@ -104,8 +95,6 @@ namespace CarDashboardGUI.ViewModels
             get => SelectedVehicle?.Model ?? "";
             set { if (SelectedVehicle != null) { SelectedVehicle.Model = value; OnPropertyChanged(); ForceRefreshList(); } }
         }
-
-        // WŁAŚCIWOŚCI STANDARDOWE
         public string NewCarMake { get => _newCarMake; set { _newCarMake = value; OnPropertyChanged(); } }
         public string NewCarModel { get => _newCarModel; set { _newCarModel = value; OnPropertyChanged(); } }
         public string NewServiceDescription { get => _newServiceDesc; set { _newServiceDesc = value; OnPropertyChanged(); } }
@@ -141,7 +130,6 @@ namespace CarDashboardGUI.ViewModels
                 _selectedVehicle = value;
                 OnPropertyChanged();
 
-                // Odśwież właściwości settings
                 OnPropertyChanged(nameof(EditMake)); OnPropertyChanged(nameof(EditModel)); OnPropertyChanged(nameof(EditableMileage));
                 OnPropertyChanged(nameof(EditOilKm)); OnPropertyChanged(nameof(EditOilMonths));
                 OnPropertyChanged(nameof(EditTimingKm)); OnPropertyChanged(nameof(EditTimingMonths));
@@ -150,7 +138,7 @@ namespace CarDashboardGUI.ViewModels
 
                 if (_selectedVehicle != null)
                 {
-                    ApplyFilters(); // Załaduj i przefiltruj historię
+                    ApplyFilters();
                     UpdateDashboard();
                     CalculateFuelStats();
                 }
@@ -191,37 +179,29 @@ namespace CarDashboardGUI.ViewModels
             Vehicles = new ObservableCollection<VehicleData>(_garage.Vehicles);
         }
 
-        // --- GŁÓWNA LOGIKA FILTROWANIA I SORTOWANIA ---
         private void ApplyFilters()
         {
             if (SelectedVehicle == null) return;
 
-            // Pobierz wszystkie wpisy
             var query = SelectedVehicle.MaintenanceHistory.AsEnumerable();
 
-            // 1. Filtrowanie daty
             if (FilterDateFrom.HasValue) query = query.Where(x => x.Date.Date >= FilterDateFrom.Value.Date);
             if (FilterDateTo.HasValue) query = query.Where(x => x.Date.Date <= FilterDateTo.Value.Date);
 
-            // 2. Filtrowanie przebiegu
             if (FilterKmFrom.HasValue) query = query.Where(x => x.Mileage >= FilterKmFrom.Value);
             if (FilterKmTo.HasValue) query = query.Where(x => x.Mileage <= FilterKmTo.Value);
 
-            // 3. Filtrowanie kosztu
             if (FilterCostMin.HasValue) query = query.Where(x => x.Cost >= FilterCostMin.Value);
             if (FilterCostMax.HasValue) query = query.Where(x => x.Cost <= FilterCostMax.Value);
 
-            // 4. Filtrowanie opisu (szukanie tekstu)
             if (!string.IsNullOrWhiteSpace(FilterDesc))
             {
                 string term = FilterDesc.ToLower();
                 query = query.Where(x => x.Description.ToLower().Contains(term));
             }
 
-            // 5. SORTOWANIE (Najnowsze na górze - ZAWSZE)
             query = query.OrderByDescending(x => x.Date);
 
-            // Aktualizacja widoku
             CurrentVehicleHistory = new ObservableCollection<MaintenanceRecord>(query.ToList());
         }
 
@@ -232,7 +212,6 @@ namespace CarDashboardGUI.ViewModels
             _filterCostMin = null; _filterCostMax = null;
             _filterDesc = "";
 
-            // Powiadamiamy o wszystkich zmianach na raz
             OnPropertyChanged(nameof(FilterDateFrom)); OnPropertyChanged(nameof(FilterDateTo));
             OnPropertyChanged(nameof(FilterKmFrom)); OnPropertyChanged(nameof(FilterKmTo));
             OnPropertyChanged(nameof(FilterCostMin)); OnPropertyChanged(nameof(FilterCostMax));
@@ -252,10 +231,8 @@ namespace CarDashboardGUI.ViewModels
                 Mileage = SelectedVehicle.CurrentMileage
             };
 
-            // Dodaj do głównego modelu
             SelectedVehicle.MaintenanceHistory.Add(record);
 
-            // Odśwież widok przez filtry (to zapewni też sortowanie)
             ApplyFilters();
 
             UpdateDashboard();

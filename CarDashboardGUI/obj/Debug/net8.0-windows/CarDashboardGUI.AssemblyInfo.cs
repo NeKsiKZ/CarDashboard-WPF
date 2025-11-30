@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CarDashboardGUI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+18401815b1bfa03245edbe5350800501de75ba88")]
 [assembly: System.Reflection.AssemblyProductAttribute("CarDashboardGUI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CarDashboardGUI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
