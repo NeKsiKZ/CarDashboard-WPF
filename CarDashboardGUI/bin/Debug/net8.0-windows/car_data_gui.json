@@ -1,0 +1,144 @@
+{
+  "Vehicles": [
+    {
+      "VehicleId": "f120fd26-df04-4b57-9801-78854382b5a1",
+      "Make": "Mercedes-Benz",
+      "Model": "e63",
+      "CurrentMileage": 7000,
+      "Settings": {
+        "OilChangeIntervalKm": 10000,
+        "OilChangeIntervalMonths": 12,
+        "TimingBeltIntervalKm": 90000,
+        "TimingBeltIntervalMonths": 60,
+        "BrakePadsIntervalKm": 30000,
+        "BrakePadsIntervalMonths": 24,
+        "BrakeDiscsIntervalKm": 60000,
+        "BrakeDiscsIntervalMonths": 48
+      },
+      "MaintenanceHistory": [
+        {
+          "Date": "2025-11-30T14:12:50.6209991+01:00",
+          "Mileage": 200,
+          "Description": "Przegl\u0105d (Dodany w GUI)",
+          "Cost": 250
+        },
+        {
+          "Date": "2025-11-30T14:13:00.2331578+01:00",
+          "Mileage": 200,
+          "Description": "Przegl\u0105d (Dodany w GUI)",
+          "Cost": 250
+        },
+        {
+          "Date": "2025-11-30T14:34:35.2350953+01:00",
+          "Mileage": 500,
+          "Description": "Wymiana oleju",
+          "Cost": 200
+        },
+        {
+          "Date": "2025-11-30T14:34:51.8294225+01:00",
+          "Mileage": 2000,
+          "Description": "Wymiana oleju",
+          "Cost": 200
+        },
+        {
+          "Date": "2025-11-30T14:43:56.8538221+01:00",
+          "Mileage": 5000,
+          "Description": "Wymiana oleju",
+          "Cost": 0
+        },
+        {
+          "Date": "2025-11-30T15:15:22.4875171+01:00",
+          "Mileage": 5500,
+          "Description": "rozrz\u0105d",
+          "Cost": 1500
+        },
+        {
+          "Date": "2025-11-30T15:16:03.6386463+01:00",
+          "Mileage": 5500,
+          "Description": "hamulce",
+          "Cost": 1000
+        }
+      ],
+      "FuelHistory": [
+        {
+          "Date": "2025-11-30T14:32:40.6282159+01:00",
+          "Mileage": 200,
+          "Liters": 0,
+          "PricePerLiter": 5
+        },
+        {
+          "Date": "2025-11-30T14:35:19.3726095+01:00",
+          "Mileage": 2500,
+          "Liters": 0,
+          "PricePerLiter": 50
+        },
+        {
+          "Date": "2025-11-30T14:35:24.3346289+01:00",
+          "Mileage": 2500,
+          "Liters": 0,
+          "PricePerLiter": 40
+        },
+        {
+          "Date": "2025-11-30T14:35:34.9294718+01:00",
+          "Mileage": 3000,
+          "Liters": 0,
+          "PricePerLiter": 40
+        },
+        {
+          "Date": "2025-11-30T14:35:42.0994435+01:00",
+          "Mileage": 3500,
+          "Liters": 0,
+          "PricePerLiter": 30
+        },
+        {
+          "Date": "2025-11-30T14:51:03.3698977+01:00",
+          "Mileage": 5000,
+          "Liters": 0,
+          "PricePerLiter": 60
+        },
+        {
+          "Date": "2025-11-30T14:51:13.7240895+01:00",
+          "Mileage": 5500,
+          "Liters": 0,
+          "PricePerLiter": 30
+        },
+        {
+          "Date": "2025-11-30T15:19:23.3911147+01:00",
+          "Mileage": 5500,
+          "Liters": 50,
+          "PricePerLiter": 6
+        },
+        {
+          "Date": "2025-11-30T15:19:31.6116659+01:00",
+          "Mileage": 6500,
+          "Liters": 50,
+          "PricePerLiter": 6
+        },
+        {
+          "Date": "2025-11-30T15:19:40.6279716+01:00",
+          "Mileage": 7000,
+          "Liters": 40,
+          "PricePerLiter": 6
+        }
+      ]
+    },
+    {
+      "VehicleId": "217d79b0-f1e6-4e2f-af6a-fb34e53310f2",
+      "Make": "BMW",
+      "Model": "X6",
+      "CurrentMileage": 0,
+      "Settings": {
+        "OilChangeIntervalKm": 10000,
+        "OilChangeIntervalMonths": 12,
+        "TimingBeltIntervalKm": 60000,
+        "TimingBeltIntervalMonths": 60,
+        "BrakePadsIntervalKm": 30000,
+        "BrakePadsIntervalMonths": 24,
+        "BrakeDiscsIntervalKm": 60000,
+        "BrakeDiscsIntervalMonths": 48
+      },
+      "MaintenanceHistory": [],
+      "FuelHistory": []
+    }
+  ]
+}
